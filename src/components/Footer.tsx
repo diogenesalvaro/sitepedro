@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Youtube } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
 import { Logo } from "./Logo";
 import { WHATSAPP_PHONE, WHATSAPP_DISPLAY } from "../data/constants";
 
@@ -28,19 +28,16 @@ export const Footer = ({ onOpenPrivacy }: FooterProps) => {
                 <div className="absolute inset-0 bg-brand-yellow/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <Youtube size={24} className="relative z-10 drop-shadow-[0_0_8px_rgba(242,201,76,0.3)]" />
               </a>
-              <button className="relative group text-zinc-400 hover:text-brand-yellow transition-all" aria-label="Facebook">
-                <div className="absolute inset-0 bg-brand-yellow/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                <Facebook size={24} className="relative z-10 drop-shadow-[0_0_8px_rgba(242,201,76,0.3)]" />
-              </button>
             </div>
           </div>
 
           <div>
             <h4 className="text-lg font-bold mb-6 uppercase tracking-widest">Links Úteis</h4>
             <ul className="space-y-4 text-zinc-400">
-              <li><button className="hover:text-brand-yellow transition-colors">Sobre Nós</button></li>
-              <li><button className="hover:text-brand-yellow transition-colors">Nossos Cursos</button></li>
-              <li><button className="hover:text-brand-yellow transition-colors">Blog do Concurseiro</button></li>
+              <li><a href="#inicio" className="hover:text-brand-yellow transition-colors">Início</a></li>
+              <li><a href="#materiais" className="hover:text-brand-yellow transition-colors">Nossos Materiais</a></li>
+              <li><a href="#depoimentos" className="hover:text-brand-yellow transition-colors">Depoimentos</a></li>
+              <li><a href="#faq" className="hover:text-brand-yellow transition-colors">Dúvidas Frequentes</a></li>
               <li><button type="button" onClick={onOpenPrivacy} className="hover:text-brand-yellow transition-colors cursor-pointer">Política de Privacidade</button></li>
             </ul>
           </div>
