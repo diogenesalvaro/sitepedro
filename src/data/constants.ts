@@ -48,7 +48,7 @@ export const MATERIALS_ITEMS: MaterialItem[] = [
       "Cronograma Tático de reta final para aprovação"
     ],
     img: "/materiais/policia-penal-pe.png",
-    checkoutUrl: "https://pay.kiwify.com.br/LINK_KIWIFY_PPPE"
+    checkoutUrl: "https://pay.kiwify.com.br/ZoOCK5D"
   },
   {
     id: "redacao-pppe",
@@ -67,7 +67,7 @@ export const MATERIALS_ITEMS: MaterialItem[] = [
       "Folhas de treino oficial e técnicas anti-bloqueio"
     ],
     img: "/materiais/redacao-pppe.png",
-    checkoutUrl: "https://pay.kiwify.com.br/LINK_KIWIFY_REDACAO"
+    checkoutUrl: "https://pay.kiwify.com.br/ZoOCK5D"
   },
   {
     id: "combo-pmma",
@@ -86,7 +86,7 @@ export const MATERIALS_ITEMS: MaterialItem[] = [
       "Acesso imediato e atualizações pós-edital"
     ],
     img: "/materiais/combo-pmma.png",
-    checkoutUrl: "https://pay.kiwify.com.br/LINK_KIWIFY_PMMA"
+    checkoutUrl: "https://pay.kiwify.com.br/ZoOCK5D"
   },
   {
     id: "policia-penal-pb",
@@ -105,7 +105,7 @@ export const MATERIALS_ITEMS: MaterialItem[] = [
       "Revisão estratégica dos assuntos de maior incidência"
     ],
     img: "/materiais/policia-penal-pb.png",
-    checkoutUrl: "https://pay.kiwify.com.br/LINK_KIWIFY_PPPB"
+    checkoutUrl: "https://pay.kiwify.com.br/ZoOCK5D"
   }
 ];
 

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
@@ -9,9 +10,12 @@ import { FAQ } from "./components/FAQ";
 import { Footer } from "./components/Footer";
 import { Logo } from "./components/Logo";
 import { WhatsAppButton } from "./components/WhatsAppButton";
+import { CookieBanner, PrivacyPolicyModal } from "./components/PrivacyAndCookies";
 import { LOGO_URL } from "./data/constants";
 
 export default function LandingPage() {
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+
   return (
     <div className="min-h-screen font-sans selection:bg-brand-yellow selection:text-brand-black relative">
       {/* Global Noise Texture Overlay */}
@@ -50,7 +54,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <Footer />
+      <Footer onOpenPrivacy={() => setIsPrivacyOpen(true)} />
+      <CookieBanner onOpenPrivacy={() => setIsPrivacyOpen(true)} />
+      <PrivacyPolicyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />
       <WhatsAppButton />
     </div>
   );

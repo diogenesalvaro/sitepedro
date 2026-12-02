@@ -2,7 +2,11 @@ import { Instagram, Facebook, Youtube } from "lucide-react";
 import { Logo } from "./Logo";
 import { WHATSAPP_PHONE, WHATSAPP_DISPLAY } from "../data/constants";
 
-export const Footer = () => {
+interface FooterProps {
+  onOpenPrivacy?: () => void;
+}
+
+export const Footer = ({ onOpenPrivacy }: FooterProps) => {
   return (
     <footer id="contato" className="bg-brand-black text-white pt-12 pb-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,7 +41,7 @@ export const Footer = () => {
               <li><button className="hover:text-brand-yellow transition-colors">Sobre Nós</button></li>
               <li><button className="hover:text-brand-yellow transition-colors">Nossos Cursos</button></li>
               <li><button className="hover:text-brand-yellow transition-colors">Blog do Concurseiro</button></li>
-              <li><button className="hover:text-brand-yellow transition-colors">Política de Privacidade</button></li>
+              <li><button type="button" onClick={onOpenPrivacy} className="hover:text-brand-yellow transition-colors cursor-pointer">Política de Privacidade</button></li>
             </ul>
           </div>
 
