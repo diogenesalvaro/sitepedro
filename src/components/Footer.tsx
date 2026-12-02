@@ -10,8 +10,8 @@ export const Footer = ({ onOpenPrivacy }: FooterProps) => {
   return (
     <footer id="contato" className="bg-brand-black text-white pt-12 pb-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
-          <div className="col-span-2">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 mb-16">
+          <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <Logo size="md" className="h-12 w-12 border-2 border-brand-yellow" />
               <span className="text-2xl font-bold tracking-tighter">VADE <span className="text-brand-yellow">CONCURSOS</span></span>
@@ -63,7 +63,7 @@ export const Footer = ({ onOpenPrivacy }: FooterProps) => {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <span className="text-brand-yellow font-bold">Endereço:</span> Pau dos ferro, 1000 - RN
+                <span className="text-brand-yellow font-bold">Endereço:</span> Pau dos Ferros, 1000 - RN
               </li>
             </ul>
           </div>
