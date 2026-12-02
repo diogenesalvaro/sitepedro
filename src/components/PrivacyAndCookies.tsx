@@ -3,6 +3,41 @@ import { Cookie, ShieldCheck, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 const CONSENT_STORAGE_KEY = "vade_cookie_consent";
+const REOPEN_BANNER_EVENT = "vade:open-cookie-banner";
+
+function getSavedConsent(): string | null {
+  try {
+    const cookieMatch = document.cookie
+      .split("; ")
+      .find((row) => row.startsWith(`${CONSENT_STORAGE_KEY}=`));
+    if (cookieMatch) {
+      return cookieMatch.split("=")[1] ?? null;
+    }
+  } catch {
+    // Ignora se document.cookie estiver restrito
+  }
+
+  try {
+    return window.localStorage.getItem(CONSENT_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveConsent(choice: "accepted" | "essential"): void {
+  try {
+    const secureFlag = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${CONSENT_STORAGE_KEY}=${choice}; path=/; max-age=31536000; SameSite=Lax${secureFlag}`;
+  } catch {
+    // Ignora erro caso cookies estejam bloqueados
+  }
+
+  try {
+    window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
+  } catch {
+    // Ignora erro caso localStorage esteja bloqueado pelo navegador
+  }
+}
 
 interface CookieBannerProps {
   onOpenPrivacy: () => void;
@@ -12,22 +47,17 @@ export const CookieBanner = ({ onOpenPrivacy }: CookieBannerProps) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      const savedConsent = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-      if (!savedConsent) {
-        setIsVisible(true);
-      }
-    } catch {
+    if (!getSavedConsent()) {
       setIsVisible(true);
     }
+
+    const handleReopen = () => setIsVisible(true);
+    window.addEventListener(REOPEN_BANNER_EVENT, handleReopen);
+    return () => window.removeEventListener(REOPEN_BANNER_EVENT, handleReopen);
   }, []);
 
   const handleConsent = (choice: "accepted" | "essential") => {
-    try {
-      window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
-    } catch {
-      // Ignora erro caso localStorage esteja bloqueado pelo navegador
-    }
+    saveConsent(choice);
     setIsVisible(false);
   };
 
@@ -40,7 +70,7 @@ export const CookieBanner = ({ onOpenPrivacy }: CookieBannerProps) => {
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.3 }}
           aria-label="Aviso de cookies e privacidade"
-          className="fixed bottom-4 left-4 right-24 sm:right-auto sm:bottom-6 sm:left-6 z-40 max-w-md bg-[#161616]/95 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 shadow-[0_12px_40px_rgba(0,0,0,0.75)] text-white"
+          className="fixed bottom-24 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto z-50 max-w-md bg-[#161616]/[0.97] backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] text-white"
         >
           <div className="flex items-start gap-3">
             <div className="w-9 h-9 rounded-xl bg-brand-yellow/15 border border-brand-yellow/30 flex items-center justify-center text-brand-yellow shrink-0 mt-0.5">
@@ -195,7 +225,17 @@ export const PrivacyPolicyModal = ({ isOpen, onClose }: PrivacyPolicyModalProps)
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 border-t border-white/10 bg-[#1c1c1c] flex justify-end">
+            <div className="px-6 py-4 border-t border-white/10 bg-[#1c1c1c] flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  window.dispatchEvent(new Event(REOPEN_BANNER_EVENT));
+                }}
+                className="text-xs sm:text-sm text-zinc-400 hover:text-brand-yellow underline underline-offset-4 transition-colors cursor-pointer"
+              >
+                Gerenciar preferências de cookies
+              </button>
               <button
                 type="button"
                 onClick={onClose}
