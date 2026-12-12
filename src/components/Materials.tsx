@@ -86,21 +86,20 @@ export const Materials = () => {
           })}
         </div>
 
-        {/* Carousel Container with Lateral Fade Masks */}
-        <div className="relative">
-          {/* Subtle Lateral Fade Shadows (Infinite Edge Look) */}
-          <div className="pointer-events-none hidden md:block absolute -left-2 top-0 bottom-0 w-24 bg-gradient-to-r from-brand-black via-brand-black/80 to-transparent z-20" />
-          <div className="pointer-events-none hidden md:block absolute -right-2 top-0 bottom-0 w-24 bg-gradient-to-l from-brand-black via-brand-black/80 to-transparent z-20" />
-
+        {/* Carousel Container aligned strictly with the page container */}
+        <div className="relative overflow-hidden">
           <Swiper
-            key={activeCategory}
+            key={`${activeCategory}-v3`}
             modules={[Autoplay]}
             onBeforeInit={(swiper) => {
               swiperRef.current = swiper;
             }}
-            spaceBetween={24}
-            slidesPerView={1.15}
-            loop={filteredItems.length > 2}
+            observer={true}
+            observeParents={true}
+            resizeObserver={true}
+            spaceBetween={20}
+            slidesPerView={1}
+            loop={filteredItems.length > 3}
             allowTouchMove={true}
             autoplay={{
               delay: 3500,
@@ -109,10 +108,10 @@ export const Materials = () => {
             }}
             speed={700}
             breakpoints={{
-              640: { slidesPerView: 2.1, spaceBetween: 24 },
-              1024: { slidesPerView: 3.05, spaceBetween: 28 },
+              640: { slidesPerView: 2, spaceBetween: 20 },
+              1024: { slidesPerView: 3, spaceBetween: 24 },
             }}
-            className="w-full !overflow-visible py-4"
+            className="w-full py-4"
           >
             {filteredItems.map((item) => (
               <SwiperSlide key={item.id} className="!h-auto flex items-stretch">
