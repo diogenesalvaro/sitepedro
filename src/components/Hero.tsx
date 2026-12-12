@@ -23,7 +23,7 @@ export const Hero = () => {
             <div className="inline-flex items-center gap-2 bg-brand-yellow/10 border border-brand-yellow/30 rounded-full px-4 py-1 mb-6 relative group cursor-default">
               <div className="absolute inset-0 bg-brand-yellow/20 blur-md rounded-full opacity-50 group-hover:opacity-100 transition-opacity" />
               <ShieldCheck className="text-brand-yellow relative z-10 drop-shadow-[0_0_5px_rgba(242,201,76,0.6)]" size={18} fill="rgba(242, 201, 76, 0.2)" />
-              <span className="text-brand-yellow text-sm font-semibold uppercase tracking-wider relative z-10">APROVAÇÃO GARANTIDA</span>
+              <span className="text-brand-yellow text-sm font-semibold uppercase tracking-wider relative z-10">MATERIAL 100% FOCADO NO EDITAL</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-[5.5rem] font-black leading-tight lg:leading-none mb-6 lg:mb-8">
               ESTUDE O QUE <br />

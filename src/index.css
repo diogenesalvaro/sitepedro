@@ -10,8 +10,13 @@
 }
 
 @layer base {
+  html,
   body {
-    @apply bg-brand-white text-brand-black antialiased font-sans;
+    overflow-x: clip;
+    background-color: var(--color-brand-black);
+  }
+  body {
+    @apply bg-brand-black text-brand-white antialiased font-sans;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
@@ -41,5 +46,16 @@
 .swiper-slide {
   height: auto !important;
   display: flex !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 

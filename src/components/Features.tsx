@@ -52,7 +52,7 @@ export const Features = () => {
                 </div>
               </div>
               <h3 className="text-xl font-bold mb-3 text-white group-hover:text-brand-yellow transition-colors">{f.title}</h3>
-              <p className="text-zinc-400 leading-relaxed">{f.desc}</p>
+              <p className="text-zinc-300 leading-relaxed">{f.desc}</p>
             </motion.div>
           ))}
         </div>

@@ -89,7 +89,7 @@ export const Materials = () => {
         {/* Carousel Container aligned strictly with the page container */}
         <div className="relative overflow-hidden">
           <Swiper
-            key={`${activeCategory}-v3`}
+            key={`${activeCategory}-v4`}
             modules={[Autoplay]}
             onBeforeInit={(swiper) => {
               swiperRef.current = swiper;
@@ -99,12 +99,13 @@ export const Materials = () => {
             resizeObserver={true}
             spaceBetween={20}
             slidesPerView={1}
-            loop={filteredItems.length > 3}
+            rewind={filteredItems.length > 1}
             allowTouchMove={true}
             autoplay={{
-              delay: 3500,
+              delay: 2800,
               disableOnInteraction: false,
               pauseOnMouseEnter: true,
+              stopOnLastSlide: false,
             }}
             speed={700}
             breakpoints={{

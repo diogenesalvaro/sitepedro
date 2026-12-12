@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "motion/react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { Features } from "./components/Features";
@@ -17,7 +16,7 @@ export default function LandingPage() {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
 
   return (
-    <div className="min-h-screen font-sans selection:bg-brand-yellow selection:text-brand-black relative">
+    <div className="min-h-screen w-full overflow-x-clip bg-brand-black font-sans selection:bg-brand-yellow selection:text-brand-black relative">
       {/* Global Noise Texture Overlay */}
       <div 
         className="pointer-events-none fixed inset-0 z-[100] opacity-[0.03]"
@@ -37,13 +36,9 @@ export default function LandingPage() {
           <img src={LOGO_URL} alt="" className="w-96 -translate-x-1/2 -translate-y-1/2" referrerPolicy="no-referrer" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="mx-auto mb-8 flex justify-center"
-          >
+          <div className="mx-auto mb-8 flex justify-center">
             <Logo size="lg" className="border-4 border-brand-black shadow-2xl" />
-          </motion.div>
+          </div>
           <h2 className="text-brand-black text-3xl sm:text-4xl md:text-5xl font-black mb-6 sm:mb-8 uppercase">A sua aprovação começa aqui.</h2>
           <p className="text-brand-black/80 text-base sm:text-xl mb-8 sm:mb-10 max-w-2xl mx-auto font-medium">
             Não deixe para amanhã a mudança de vida que você pode começar hoje. Junte-se aos milhares de aprovados do Vade Concursos.

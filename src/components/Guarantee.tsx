@@ -1,18 +1,13 @@
 import { ShieldCheck, Lock, RefreshCw, CheckCircle2 } from "lucide-react";
-import { motion } from "motion/react";
 
 export const Guarantee = () => {
   return (
-    <section className="py-24 bg-gradient-to-b from-brand-black via-[#141414] to-brand-black text-white relative overflow-hidden border-y border-white/5">
+    <section className="py-16 lg:py-20 bg-gradient-to-b from-brand-black via-[#141414] to-brand-black text-white relative overflow-hidden border-y border-white/5">
       {/* Golden Glow Background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[32rem] h-[32rem] bg-brand-yellow/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <div
           className="bg-gradient-to-br from-[#1c1c1c] to-[#121212] border-2 border-brand-yellow/30 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-[0_20px_60px_rgba(0,0,0,0.7)] relative overflow-hidden"
         >
           {/* Decorative Corner Glow */}
@@ -70,7 +65,7 @@ export const Guarantee = () => {
             </div>
 
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
