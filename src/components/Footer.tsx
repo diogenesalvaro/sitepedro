@@ -1,12 +1,37 @@
+import type { MouseEvent } from "react";
 import { Instagram, Youtube } from "lucide-react";
 import { Logo } from "./Logo";
 import { WHATSAPP_PHONE, WHATSAPP_DISPLAY } from "../data/constants";
 
 interface FooterProps {
   onOpenPrivacy?: () => void;
+  onNavigateSection?: (sectionId: string) => void;
 }
 
-export const Footer = ({ onOpenPrivacy }: FooterProps) => {
+export const Footer = ({ onOpenPrivacy, onNavigateSection }: FooterProps) => {
+  const handleSectionClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    e.preventDefault();
+    if (onNavigateSection) {
+      onNavigateSection(sectionId);
+      return;
+    }
+
+    if (sectionId === "inicio") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "#inicio");
+      return;
+    }
+
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${sectionId}`);
+    }
+  };
+
   return (
     <footer id="contato" className="bg-brand-black text-white pt-12 pb-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,10 +59,10 @@ export const Footer = ({ onOpenPrivacy }: FooterProps) => {
           <div>
             <h4 className="text-lg font-bold mb-6 uppercase tracking-widest">Links Úteis</h4>
             <ul className="space-y-4 text-zinc-400">
-              <li><a href="#inicio" className="hover:text-brand-yellow transition-colors">Início</a></li>
-              <li><a href="#materiais" className="hover:text-brand-yellow transition-colors">Nossos Materiais</a></li>
-              <li><a href="#depoimentos" className="hover:text-brand-yellow transition-colors">Depoimentos</a></li>
-              <li><a href="#faq" className="hover:text-brand-yellow transition-colors">Dúvidas Frequentes</a></li>
+              <li><a href="#inicio" onClick={(e) => handleSectionClick(e, "inicio")} className="hover:text-brand-yellow transition-colors">Início</a></li>
+              <li><a href="#materiais" onClick={(e) => handleSectionClick(e, "materiais")} className="hover:text-brand-yellow transition-colors">Nossos Materiais</a></li>
+              <li><a href="#depoimentos" onClick={(e) => handleSectionClick(e, "depoimentos")} className="hover:text-brand-yellow transition-colors">Depoimentos</a></li>
+              <li><a href="#faq" onClick={(e) => handleSectionClick(e, "faq")} className="hover:text-brand-yellow transition-colors">Dúvidas Frequentes</a></li>
               <li><button type="button" onClick={onOpenPrivacy} className="hover:text-brand-yellow transition-colors cursor-pointer">Política de Privacidade</button></li>
             </ul>
           </div>

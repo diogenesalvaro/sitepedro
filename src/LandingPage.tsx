@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { Features } from "./components/Features";
@@ -9,12 +8,25 @@ import { FAQ } from "./components/FAQ";
 import { Footer } from "./components/Footer";
 import { Logo } from "./components/Logo";
 import { WhatsAppButton } from "./components/WhatsAppButton";
-import { CookieBanner, PrivacyPolicyModal } from "./components/PrivacyAndCookies";
 import { LOGO_URL } from "./data/constants";
 
-export default function LandingPage() {
-  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+interface LandingPageProps {
+  activeCategory: string;
+  onCategoryChange: (category: string) => void;
+  activeType: string;
+  onTypeChange: (type: string) => void;
+  onSelectProduct: (slug: string) => void;
+  onOpenPrivacy: () => void;
+}
 
+export default function LandingPage({
+  activeCategory,
+  onCategoryChange,
+  activeType,
+  onTypeChange,
+  onSelectProduct,
+  onOpenPrivacy,
+}: LandingPageProps) {
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-brand-black font-sans selection:bg-brand-yellow selection:text-brand-black relative">
       {/* Global Noise Texture Overlay */}
@@ -24,8 +36,14 @@ export default function LandingPage() {
       ></div>
       <Navbar />
       <Hero />
+      <Materials
+        activeCategory={activeCategory}
+        onCategoryChange={onCategoryChange}
+        activeType={activeType}
+        onTypeChange={onTypeChange}
+        onSelectProduct={onSelectProduct}
+      />
       <Features />
-      <Materials />
       <Guarantee />
       <Testimonials />
       <FAQ />
@@ -49,9 +67,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <Footer onOpenPrivacy={() => setIsPrivacyOpen(true)} />
-      <CookieBanner onOpenPrivacy={() => setIsPrivacyOpen(true)} />
-      <PrivacyPolicyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />
+      <Footer onOpenPrivacy={onOpenPrivacy} />
       <WhatsAppButton />
     </div>
   );

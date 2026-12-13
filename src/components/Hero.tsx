@@ -1,17 +1,27 @@
 import { motion } from "motion/react";
 import { ShieldCheck, ArrowRight } from "lucide-react";
-import { HERO_IMAGE_URL, WHATSAPP_PHONE } from "../data/constants";
+import { HERO_IMAGE_URL, HERO_BG_IMAGE_URL, WHATSAPP_PHONE } from "../data/constants";
 
 export const Hero = () => {
   return (
     <section id="inicio" className="relative pt-32 pb-16 lg:pt-40 lg:pb-32 overflow-hidden bg-brand-black text-white">
+      {/* Imagem de fundo do Hero (trocável via HERO_BG_IMAGE_URL em src/data/constants.ts) */}
+      <img
+        src={HERO_BG_IMAGE_URL}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none"
+      />
+
+      {/* Camada escura (overlay) para garantir legibilidade do texto sobre qualquer foto */}
+      <div className="absolute inset-0 bg-black/65 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-black via-brand-black/80 to-brand-black/50 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-brand-black/70 pointer-events-none" />
+
       {/* Geometric Pattern Background */}
-      <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill-rule='evenodd' stroke='%23f2c94c' stroke-width='1' fill='none'/%3E%3C/svg%3E")`, backgroundSize: '60px 60px' }} />
+      <div className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill-rule='evenodd' stroke='%23f2c94c' stroke-width='1' fill='none'/%3E%3C/svg%3E")`, backgroundSize: '60px 60px' }} />
 
-      {/* Vignette Effect */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.8)_100%)] pointer-events-none" />
-
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-yellow/5 skew-x-12 transform translate-x-1/4" />
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-yellow/5 skew-x-12 transform translate-x-1/4 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">

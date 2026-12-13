@@ -10,10 +10,17 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   html,
   body {
     overflow-x: clip;
     background-color: var(--color-brand-black);
+  }
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5rem;
   }
   body {
     @apply bg-brand-black text-brand-white antialiased font-sans;
