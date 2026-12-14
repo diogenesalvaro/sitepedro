@@ -70,7 +70,7 @@ export const Materials = ({
     <div className="space-y-6">
       {/* Grupo: Concurso */}
       <div>
-        <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-[#F5F1E8] mb-3">
           Concurso
         </h3>
         <div className="flex flex-col gap-2">
@@ -84,13 +84,13 @@ export const Materials = ({
                 aria-pressed={isActive}
                 className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 border flex items-center justify-between cursor-pointer ${
                   isActive
-                    ? 'bg-brand-yellow text-brand-black border-brand-yellow shadow-[0_0_16px_rgba(242,201,76,0.28)] font-bold'
-                    : 'bg-white/[0.03] text-zinc-300 border-white/10 hover:border-brand-yellow/40 hover:text-white'
+                    ? 'bg-[#F5C518] text-[#141414] border-[#F5C518] shadow-[0_0_16px_rgba(245,197,24,0.28)] font-bold'
+                    : 'bg-transparent text-[#B8B2A7] border-[#2A2A2E] hover:border-[#F5C518]/60 hover:text-[#F5F1E8]'
                 }`}
               >
                 <span>{category}</span>
                 {isActive && (
-                  <span className="w-2 h-2 rounded-full bg-brand-black shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[#141414] shrink-0" />
                 )}
               </button>
             );
@@ -98,11 +98,11 @@ export const Materials = ({
         </div>
       </div>
 
-      <div className="border-t border-white/10" />
+      <div className="border-t border-[#2A2A2E]" />
 
       {/* Grupo: Tipo de material */}
       <div>
-        <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-[#F5F1E8] mb-3">
           Tipo de material
         </h3>
         <div className="flex flex-col gap-2">
@@ -116,13 +116,13 @@ export const Materials = ({
                 aria-pressed={isActive}
                 className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 border flex items-center justify-between cursor-pointer ${
                   isActive
-                    ? 'bg-brand-yellow text-brand-black border-brand-yellow shadow-[0_0_16px_rgba(242,201,76,0.28)] font-bold'
-                    : 'bg-white/[0.03] text-zinc-300 border-white/10 hover:border-brand-yellow/40 hover:text-white'
+                    ? 'bg-[#F5C518] text-[#141414] border-[#F5C518] shadow-[0_0_16px_rgba(245,197,24,0.28)] font-bold'
+                    : 'bg-transparent text-[#B8B2A7] border-[#2A2A2E] hover:border-[#F5C518]/60 hover:text-[#F5F1E8]'
                 }`}
               >
                 <span>{type}</span>
                 {isActive && (
-                  <span className="w-2 h-2 rounded-full bg-brand-black shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[#141414] shrink-0" />
                 )}
               </button>
             );
@@ -135,27 +135,23 @@ export const Materials = ({
   return (
     <section
       id="materiais"
-      className="py-24 lg:py-28 bg-brand-black text-white relative overflow-hidden"
+      className="py-24 lg:py-28 bg-[#FAF7F0] text-[#141414] border-y border-[#E7DFCE] relative overflow-hidden"
     >
-      {/* Background Glows */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-brand-yellow/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 right-0 w-[30rem] h-[30rem] bg-brand-yellow/5 rounded-full blur-[160px] pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-brand-yellow/10 border border-brand-yellow/30 rounded-full px-3.5 py-1 mb-4">
-              <Sparkles className="text-brand-yellow" size={14} />
-              <span className="text-brand-yellow text-xs font-bold tracking-widest uppercase">
+            <div className="inline-flex items-center gap-2 bg-[#9A6B14]/10 border border-[#9A6B14]/30 rounded-full px-3.5 py-1 mb-4">
+              <Sparkles className="text-[#9A6B14]" size={14} />
+              <span className="text-[#9A6B14] text-xs font-bold tracking-widest uppercase">
                 Vitrine de Materiais Estratégicos
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#141414]">
               ESTUDE COM QUEM{' '}
-              <span className="text-brand-yellow">ENTREGA RESULTADO</span>
+              <span className="text-[#9A6B14]">ENTREGA RESULTADO</span>
             </h2>
-            <p className="text-zinc-400 text-base sm:text-lg mt-3 leading-relaxed">
+            <p className="text-[#5C574E] text-base sm:text-lg mt-3 leading-relaxed">
               Materiais sintetizados, focados 100% no que as bancas mais cobram.
               Selecione sua área e acelere sua nomeação.
             </p>
@@ -168,7 +164,7 @@ export const Materials = ({
                 type="button"
                 onClick={() => swiperRef.current?.slidePrev()}
                 aria-label="Slide anterior"
-                className="w-12 h-12 rounded-full border border-white/15 bg-white/5 hover:bg-brand-yellow hover:text-brand-black hover:border-brand-yellow text-white flex items-center justify-center transition-all duration-300 active:scale-90 shadow-lg backdrop-blur-sm group cursor-pointer"
+                className="w-12 h-12 rounded-full bg-[#141414] hover:bg-black text-[#F5C518] flex items-center justify-center transition-all duration-300 active:scale-90 shadow-md group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B14]"
               >
                 <ChevronLeft
                   size={22}
@@ -179,7 +175,7 @@ export const Materials = ({
                 type="button"
                 onClick={() => swiperRef.current?.slideNext()}
                 aria-label="Próximo slide"
-                className="w-12 h-12 rounded-full border border-white/15 bg-white/5 hover:bg-brand-yellow hover:text-brand-black hover:border-brand-yellow text-white flex items-center justify-center transition-all duration-300 active:scale-90 shadow-lg backdrop-blur-sm group cursor-pointer"
+                className="w-12 h-12 rounded-full bg-[#141414] hover:bg-black text-[#F5C518] flex items-center justify-center transition-all duration-300 active:scale-90 shadow-md group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B14]"
               >
                 <ChevronRight
                   size={22}
@@ -195,18 +191,18 @@ export const Materials = ({
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
-            className="inline-flex items-center gap-2.5 bg-[#181818] border border-white/15 hover:border-brand-yellow/50 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2.5 bg-[#0A0A0B] border border-[#2A2A2E] hover:border-[#F5C518] text-[#F5F1E8] font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer"
           >
-            <SlidersHorizontal size={16} className="text-brand-yellow" />
+            <SlidersHorizontal size={16} className="text-[#F5C518]" />
             <span>Filtrar</span>
             {activeFiltersCount > 0 && (
-              <span className="bg-brand-yellow text-brand-black text-xs font-black px-2 py-0.5 rounded-full leading-none">
+              <span className="bg-[#F5C518] text-[#141414] text-xs font-black px-2 py-0.5 rounded-full leading-none">
                 {activeFiltersCount}
               </span>
             )}
           </button>
 
-          <div className="flex items-center gap-3 text-xs text-zinc-400">
+          <div className="flex items-center gap-3 text-xs text-[#5C574E] font-medium">
             <span>
               {filteredItems.length}{' '}
               {filteredItems.length === 1 ? 'material' : 'materiais'}
@@ -215,7 +211,7 @@ export const Materials = ({
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="text-brand-yellow font-semibold hover:underline cursor-pointer"
+                className="text-[#9A6B14] font-semibold hover:underline cursor-pointer"
               >
                 Limpar
               </button>
@@ -228,12 +224,12 @@ export const Materials = ({
           {/* Desktop Sidebar */}
           <aside
             aria-label="Filtros de materiais"
-            className="hidden lg:block bg-[#151515] border border-white/10 rounded-3xl p-6 sticky top-28 shadow-[0_10px_35px_rgba(0,0,0,0.4)]"
+            className="hidden lg:block bg-[#0A0A0B] border border-[#2A2A2E] rounded-3xl p-6 sticky top-28 shadow-[0_14px_34px_rgba(10,10,11,0.18)]"
           >
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#2A2A2E]">
               <div className="flex items-center gap-2.5">
-                <SlidersHorizontal size={18} className="text-brand-yellow" />
-                <span className="text-base font-black uppercase tracking-wider text-white">
+                <SlidersHorizontal size={18} className="text-[#F5C518]" />
+                <span className="text-base font-black uppercase tracking-wider text-[#F5F1E8]">
                   Filtros
                 </span>
               </div>
@@ -241,7 +237,7 @@ export const Materials = ({
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="text-xs font-semibold text-brand-yellow hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#F5C518] hover:underline cursor-pointer"
                 >
                   Limpar ({activeFiltersCount})
                 </button>
@@ -250,9 +246,9 @@ export const Materials = ({
 
             {renderFilterGroups()}
 
-            <div className="mt-6 pt-4 border-t border-white/10 text-xs text-zinc-400">
+            <div className="mt-6 pt-4 border-t border-[#2A2A2E] text-xs text-[#B8B2A7]">
               Mostrando{' '}
-              <span className="text-white font-bold">
+              <span className="text-[#F5F1E8] font-bold">
                 {filteredItems.length}
               </span>{' '}
               {filteredItems.length === 1 ? 'material' : 'materiais'}
@@ -262,21 +258,21 @@ export const Materials = ({
           {/* Products Area */}
           <div className="min-w-0">
             {filteredItems.length === 0 ? (
-              <div className="bg-[#161616] border border-white/10 rounded-3xl p-10 sm:p-14 text-center flex flex-col items-center justify-center min-h-[380px]">
-                <div className="w-16 h-16 rounded-2xl bg-brand-yellow/10 border border-brand-yellow/30 flex items-center justify-center text-brand-yellow mb-5">
+              <div className="bg-white border border-[#E7DFCE] rounded-3xl p-10 sm:p-14 text-center flex flex-col items-center justify-center min-h-[380px] shadow-sm">
+                <div className="w-16 h-16 rounded-2xl bg-[#9A6B14]/10 border border-[#9A6B14]/30 flex items-center justify-center text-[#9A6B14] mb-5">
                   <SearchX size={32} />
                 </div>
-                <p className="text-lg sm:text-xl font-bold text-white mb-2">
+                <p className="text-lg sm:text-xl font-bold text-[#141414] mb-2">
                   Nenhum material encontrado para esse filtro.
                 </p>
-                <p className="text-sm text-zinc-400 mb-6 max-w-md">
+                <p className="text-sm text-[#5C574E] mb-6 max-w-md">
                   Tente combinar outras opções de concurso ou tipo de material,
                   ou limpe os filtros para ver todo o catálogo.
                 </p>
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="btn-primary py-3 px-6 text-sm cursor-pointer"
+                  className="bg-[#141414] hover:bg-black text-[#F5C518] font-bold py-3 px-6 rounded-lg text-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B14]"
                 >
                   Limpar filtros
                 </button>
@@ -320,36 +316,34 @@ export const Materials = ({
                     >
                       <div
                         onClick={() => onSelectProduct(item.slug)}
-                        className="w-full h-full bg-[#181818] border border-white/10 rounded-3xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.5)] hover:border-brand-yellow/40 hover:shadow-[0_18px_50px_rgba(242,201,76,0.15)] transition-all duration-400 group flex flex-col justify-between cursor-pointer"
+                        className="w-full h-full bg-[#FFFFFF] border border-[#E7DFCE] rounded-3xl overflow-hidden shadow-[0_6px_22px_rgba(20,20,20,0.06)] hover:border-[#D9A441] hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(20,20,20,0.1)] transition-all duration-300 group flex flex-col justify-between cursor-pointer"
                       >
                         {/* Image & Badges Banner */}
-                        <div className="relative h-60 sm:h-64 p-4 flex items-center justify-center bg-gradient-to-b from-[#242424] via-[#1a1a1a] to-[#141414] overflow-hidden shrink-0 border-b border-white/5">
-                          <div className="absolute inset-0 bg-brand-yellow/5 blur-2xl rounded-full scale-75 pointer-events-none" />
-
+                        <div className="relative h-60 sm:h-64 p-4 flex items-center justify-center bg-[#FAF7F0] overflow-hidden shrink-0 border-b border-[#E7DFCE]">
                           <img
                             src={item.imagem}
                             alt={item.nome}
-                            className="h-full w-auto max-h-52 object-contain rounded-lg drop-shadow-[0_14px_28px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform duration-500 ease-out z-10"
+                            className="h-full w-auto max-h-52 object-contain rounded-lg drop-shadow-[0_10px_20px_rgba(20,20,20,0.18)] group-hover:scale-105 transition-transform duration-500 ease-out z-10"
                             referrerPolicy="no-referrer"
                           />
 
                           {/* Promotional Tag */}
                           {item.tag && (
-                            <div className="absolute top-3.5 left-3.5 bg-brand-yellow text-brand-black text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-[0_4px_15px_rgba(242,201,76,0.4)] z-20">
+                            <div className="absolute top-3.5 left-3.5 bg-[#F5C518] text-[#141414] text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm z-20">
                               {item.tag}
                             </div>
                           )}
 
                           {/* Rating Pill */}
                           {item.avaliacao !== undefined && (
-                            <div className="absolute top-3.5 right-3.5 bg-black/70 backdrop-blur-md border border-white/10 text-white text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-md z-20">
+                            <div className="absolute top-3.5 right-3.5 bg-white/95 backdrop-blur-sm border border-[#E7DFCE] text-[#141414] text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm z-20">
                               <Star
                                 size={12}
-                                className="fill-brand-yellow text-brand-yellow"
+                                className="fill-[#D9A441] text-[#D9A441]"
                               />
                               <span>{item.avaliacao}</span>
                               {item.avaliacoes !== undefined && (
-                                <span className="text-zinc-400 text-[10px]">
+                                <span className="text-[#5C574E] text-[10px]">
                                   ({item.avaliacoes})
                                 </span>
                               )}
@@ -358,10 +352,10 @@ export const Materials = ({
 
                           {/* Category & Type Labels */}
                           <div className="absolute bottom-2 left-3.5 right-3.5 flex items-center justify-between gap-2 z-20">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-brand-yellow bg-black/70 px-2 py-0.5 rounded backdrop-blur-sm truncate">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#7A5510] bg-[#FBF0D3] px-2 py-0.5 rounded truncate">
                               {item.concurso}
                             </span>
-                            <span className="text-[10px] font-semibold text-zinc-200 bg-black/70 px-2 py-0.5 rounded backdrop-blur-sm truncate">
+                            <span className="text-[10px] font-semibold text-[#7A5510] bg-[#FBF0D3] px-2 py-0.5 rounded truncate">
                               {item.tipoMaterial}
                             </span>
                           </div>
@@ -370,34 +364,34 @@ export const Materials = ({
                         {/* Card Content */}
                         <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between">
                           <div>
-                            <h3 className="text-lg font-bold mb-3 text-white group-hover:text-brand-yellow transition-colors duration-300 line-clamp-2 min-h-[3.25rem] flex items-start leading-snug">
+                            <h3 className="text-lg font-bold mb-3 text-[#141414] group-hover:text-[#9A6B14] transition-colors duration-300 line-clamp-2 min-h-[3.25rem] flex items-start leading-snug">
                               {item.nome}
                             </h3>
 
-                            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed line-clamp-3 min-h-[3.9rem] mb-6">
+                            <p className="text-xs sm:text-sm text-[#5C574E] leading-relaxed line-clamp-3 min-h-[3.9rem] mb-6">
                               {item.descricaoCurta}
                             </p>
                           </div>
 
                           {/* Price and CTA Anchor */}
-                          <div className="mt-auto pt-4 border-t border-white/10">
+                          <div className="mt-auto pt-4 border-t border-[#E7DFCE]">
                             <div className="flex items-end justify-between mb-4 min-h-[2.75rem]">
                               <div>
                                 {item.precoAntigo && (
-                                  <span className="text-xs text-zinc-500 line-through block">
+                                  <span className="text-xs text-[#9A948A] line-through block">
                                     De {item.precoAntigo}
                                   </span>
                                 )}
-                                <span className="text-xs text-zinc-400">
+                                <span className="text-xs text-[#5C574E]">
                                   por apenas
                                 </span>
                               </div>
                               <div className="text-right">
-                                <div className="text-2xl font-black text-brand-yellow font-display leading-none">
+                                <div className="text-2xl font-black text-[#9A6B14] font-display leading-none">
                                   {item.preco}
                                 </div>
                                 {item.parcelamento && (
-                                  <span className="text-[11px] text-zinc-400 font-medium">
+                                  <span className="text-[11px] text-[#5C574E] font-medium">
                                     ou {item.parcelamento}
                                   </span>
                                 )}
@@ -413,7 +407,7 @@ export const Materials = ({
                                 e.stopPropagation();
                                 onSelectProduct(item.slug);
                               }}
-                              className="w-full btn-primary py-3 px-4 text-sm font-black flex items-center justify-center gap-2 group/btn shadow-[0_4px_20px_rgba(242,201,76,0.25)] hover:shadow-[0_6px_25px_rgba(242,201,76,0.4)] transition-all"
+                              className="w-full bg-[#141414] hover:bg-black text-[#F5C518] py-3 px-4 rounded-lg text-sm font-black flex items-center justify-center gap-2 group/btn shadow-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B14]"
                             >
                               <span>Ver detalhes</span>
                               <ArrowRight
@@ -433,16 +427,16 @@ export const Materials = ({
         </div>
 
         {/* Bottom Banner - Custom Mentorship / Request */}
-        <div className="mt-14 bg-gradient-to-r from-zinc-900 via-[#1e1e1e] to-zinc-900 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="mt-14 bg-white border border-[#E7DFCE] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="flex items-center gap-4 text-center md:text-left">
-            <div className="w-12 h-12 rounded-xl bg-brand-yellow/10 border border-brand-yellow/30 flex items-center justify-center text-brand-yellow shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#9A6B14]/10 border border-[#9A6B14]/30 flex items-center justify-center text-[#9A6B14] shrink-0">
               <ShieldCheck size={26} />
             </div>
             <div>
-              <h4 className="text-base sm:text-lg font-bold text-white">
+              <h4 className="text-base sm:text-lg font-bold text-[#141414]">
                 Não encontrou o concurso dos seus sonhos?
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
+              <p className="text-xs sm:text-sm text-[#5C574E] mt-0.5">
                 Nossa equipe pedagógica mapeia editais sob demanda. Fale agora
                 com um dos nossos consultores.
               </p>
@@ -485,12 +479,12 @@ export const Materials = ({
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'tween', duration: 0.25 }}
-              className="relative z-10 w-[85%] max-w-xs h-full bg-[#151515] border-r border-white/10 shadow-2xl flex flex-col"
+              className="relative z-10 w-[85%] max-w-xs h-full bg-[#0A0A0B] border-r border-[#2A2A2E] shadow-2xl flex flex-col"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-[#1a1a1a]">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-[#2A2A2E] bg-[#0A0A0B]">
                 <div className="flex items-center gap-2.5">
-                  <SlidersHorizontal size={18} className="text-brand-yellow" />
-                  <span className="text-base font-black uppercase tracking-wider text-white">
+                  <SlidersHorizontal size={18} className="text-[#F5C518]" />
+                  <span className="text-base font-black uppercase tracking-wider text-[#F5F1E8]">
                     Filtros
                   </span>
                 </div>
@@ -498,7 +492,7 @@ export const Materials = ({
                   type="button"
                   onClick={() => setIsDrawerOpen(false)}
                   aria-label="Fechar filtros"
-                  className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300 cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-[#B8B2A7] hover:text-[#F5F1E8] cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -508,12 +502,12 @@ export const Materials = ({
                 {renderFilterGroups()}
               </div>
 
-              <div className="p-4 border-t border-white/10 bg-[#1a1a1a] flex items-center gap-2.5">
+              <div className="p-4 border-t border-[#2A2A2E] bg-[#0A0A0B] flex items-center gap-2.5">
                 {activeFiltersCount > 0 && (
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="px-4 py-3 rounded-xl border border-white/15 text-zinc-200 text-xs font-bold hover:bg-white/10 cursor-pointer"
+                    className="px-4 py-3 rounded-xl border border-[#2A2A2E] text-[#B8B2A7] text-xs font-bold hover:border-[#F5C518]/60 hover:text-[#F5F1E8] cursor-pointer"
                   >
                     Limpar
                   </button>
@@ -521,7 +515,7 @@ export const Materials = ({
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="flex-1 btn-primary py-3 px-4 text-xs sm:text-sm font-black cursor-pointer"
+                  className="flex-1 bg-[#F5C518] hover:bg-yellow-400 text-[#141414] py-3 px-4 rounded-xl text-xs sm:text-sm font-black transition-colors cursor-pointer"
                 >
                   Ver resultados ({filteredItems.length})
                 </button>
