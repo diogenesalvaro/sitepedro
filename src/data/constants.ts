@@ -3,9 +3,8 @@ export const LOGO_URL = "https://storage.googleapis.com/aistudio-user-uploads-73
 // Imagem circular em destaque no Hero
 export const HERO_IMAGE_URL = "/hero.jpg";
 
-// Imagem de fundo do Hero (placeholder — para trocar depois, basta salvar a foto
-// policial em `public/`, ex.: `public/hero-bg.jpg`, e alterar apenas esta linha)
-export const HERO_BG_IMAGE_URL = "/hero.jpg";
+// Imagem de fundo do Hero (public/hero-fundo.png)
+export const HERO_BG_IMAGE_URL = "/hero-fundo.png";
 
 // Configurações de Contato & WhatsApp
 export const WHATSAPP_PHONE = "5584981085040";
