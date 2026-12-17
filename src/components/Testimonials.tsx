@@ -1,4 +1,4 @@
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
 import { TESTIMONIALS } from "../data/constants";
 
 const getInitials = (name: string) =>
@@ -22,56 +22,85 @@ export const Testimonials = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl font-black uppercase mb-4">
-            Quem estudou, <span className="text-brand-yellow">aprovou!</span>
+            Quem estudou, <span className="text-brand-yellow">passou!</span>
           </h2>
           <p className="text-zinc-400">
             Relatos de alunos que se prepararam com os materiais do Vade Concursos.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {TESTIMONIALS.map((t) => (
-            <article
-              key={t.id}
-              className="bg-zinc-900/80 border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.4)] hover:border-brand-yellow/30 transition-all p-7 sm:p-8 rounded-3xl flex flex-col justify-between relative"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <div className="flex gap-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          {TESTIMONIALS.map((t, index) => {
+            const isFeatured = index === 1;
+
+            return (
+              <article
+                key={t.id}
+                className={`h-full rounded-3xl p-7 sm:p-8 border flex flex-col justify-between transition-all ${
+                  isFeatured
+                    ? "bg-[#141414] border-[#2A2A2E] shadow-[0_14px_38px_rgba(0,0,0,0.45)]"
+                    : "bg-[#FFFFFF] border-[#E7DFCE] shadow-[0_8px_28px_rgba(0,0,0,0.18)]"
+                }`}
+              >
+                <div>
+                  {/* 1. Cinco estrelas douradas (decorativas) */}
+                  <div className="flex gap-1 mb-4" aria-hidden="true">
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star
                         key={s}
-                        size={16}
-                        className="fill-brand-yellow text-brand-yellow"
+                        size={17}
+                        className={
+                          isFeatured
+                            ? "fill-[#F5C518] text-[#F5C518]"
+                            : "fill-[#D9A441] text-[#D9A441]"
+                        }
                       />
                     ))}
                   </div>
-                  {t.isPlaceholder && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/5 border border-dashed border-zinc-500 text-zinc-400">
-                      Placeholder
-                    </span>
-                  )}
+
+                  {/* 2. Texto do depoimento entre aspas (semântica blockquote) */}
+                  <blockquote
+                    className={`text-sm sm:text-base italic leading-relaxed mb-6 ${
+                      isFeatured ? "text-[#F5F1E8]" : "text-[#141414]"
+                    }`}
+                  >
+                    "{t.text}"
+                  </blockquote>
                 </div>
 
-                <Quote size={24} className="text-brand-yellow/30 mb-3" />
-                <p className="text-sm sm:text-base italic mb-8 text-zinc-300 leading-relaxed">
-                  "{t.text}"
-                </p>
-              </div>
+                {/* 3. Avatar circular com iniciais + 4. Nome em negrito + 5. Selo abaixo */}
+                <div className="flex flex-col items-start gap-2.5">
+                  <div
+                    aria-hidden="true"
+                    className={`w-11 h-11 rounded-full font-black text-sm flex items-center justify-center shrink-0 ${
+                      isFeatured
+                        ? "bg-[#F5C518] text-[#141414]"
+                        : "bg-[#141414] text-[#F5C518]"
+                    }`}
+                  >
+                    {t.initials ?? getInitials(t.name)}
+                  </div>
 
-              <div className="flex items-center gap-3.5 pt-4 border-t border-white/10">
-                <div className="w-11 h-11 rounded-full bg-brand-yellow/15 border border-brand-yellow/40 text-brand-yellow font-black text-sm flex items-center justify-center shrink-0">
-                  {getInitials(t.name)}
+                  <div>
+                    <h4
+                      className={`font-bold text-base leading-tight ${
+                        isFeatured ? "text-[#F5F1E8]" : "text-[#141414]"
+                      }`}
+                    >
+                      {t.name}
+                    </h4>
+                    <p
+                      className={`text-xs sm:text-sm font-semibold mt-0.5 ${
+                        isFeatured ? "text-[#D9A441]" : "text-[#9A6B14]"
+                      }`}
+                    >
+                      {t.role}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <h4 className="font-bold text-white truncate">{t.name}</h4>
-                  <p className="text-brand-yellow text-xs sm:text-sm font-semibold">
-                    {t.role}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

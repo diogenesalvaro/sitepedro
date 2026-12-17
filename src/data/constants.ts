@@ -16,35 +16,29 @@ export interface Testimonial {
   text: string;
   name: string;
   role: string;
-  /** Marque como `false` (ou remova) ao substituir por depoimentos reais */
-  isPlaceholder?: boolean;
+  initials?: string;
 }
 
-/**
- * PLACEHOLDERS DE DEPOIMENTOS
- * Substitua os 3 itens abaixo pelos depoimentos reais enviados pelo cliente
- * e remova `isPlaceholder: true` (ou mude para `false`).
- */
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: "depoimento-1",
-    name: "Nome do Aluno 1",
-    role: "Cargo / Concurso (ex.: Aprovado Polícia Penal)",
-    text: "[Exemplo de depoimento] Substitua este texto pelo relato real do aluno sobre como o material ajudou na preparação.",
-    isPlaceholder: true,
+    name: "Felipe Macena",
+    role: "Aprovado PMPB",
+    initials: "FM",
+    text: "O excelente material de vocês foi primordial para a minha aprovação na PMPB.",
   },
   {
     id: "depoimento-2",
-    name: "Nome do Aluno 2",
-    role: "Cargo / Concurso (ex.: Aprovada Polícia Militar)",
-    text: "[Exemplo de depoimento] Substitua este texto pelo relato real do aluno destacando o que mais gostou nos resumos e questões.",
-    isPlaceholder: true,
+    name: "Aluno aprovado",
+    role: "PPES e PPMG",
+    initials: "A",
+    text: "Eu e minha esposa estamos aprovados na PPES e também na PPMG, na objetiva e na redação. Obrigado pelas apostilas.",
   },
   {
     id: "depoimento-3",
-    name: "Nome do Aluno 3",
-    role: "Cargo / Concurso (ex.: Aprovado em Concurso Policial)",
-    text: "[Exemplo de depoimento] Substitua este texto pelo relato real do aluno contando como organizou os estudos com o Vade Concursos.",
-    isPlaceholder: true,
+    name: "Aluno aprovado",
+    role: "PMTO",
+    initials: "A",
+    text: "Utilizei o material de vocês para a PMTO no ano passado, gostei bastante. Inclusive, fui aprovado lá.",
   },
 ];
