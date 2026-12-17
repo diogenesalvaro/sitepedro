@@ -50,7 +50,7 @@ export const Hero = () => {
 
       {/* Camada 5: Conteúdo do hero acima de todas as camadas */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-30">
-        <div className="grid lg:grid-cols-[minmax(0,620px)_1fr] gap-12 lg:gap-10 items-center">
+        <div className="grid lg:grid-cols-[minmax(0,720px)_1fr] gap-12 lg:gap-10 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -67,10 +67,14 @@ export const Hero = () => {
                 MATERIAL 100% FOCADO NO EDITAL
               </span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-[5.5rem] font-black leading-tight lg:leading-none mb-6 lg:mb-8">
-              ESTUDE O QUE <br />
-              <span className="text-brand-yellow text-3xl sm:text-5xl lg:text-7xl">
-                REALMENTE CAI NA PROVA
+            <h1 className="text-[clamp(2rem,3.8vw,3.75rem)] font-black leading-[1.08] tracking-normal text-balance max-w-[720px] mb-6 lg:mb-8">
+              SUA&nbsp;APROVAÇÃO NA
+              <span className="lg:hidden">&nbsp;</span>
+              <br className="hidden lg:inline" />
+              <span className="text-brand-yellow">
+                CARREIRA&nbsp;POLICIAL{" "}
+                <br className="hidden lg:inline" />
+                COMEÇA&nbsp;AQUI.
               </span>
             </h1>
             <p className="text-base sm:text-xl lg:text-2xl text-zinc-200 mb-8 lg:mb-10 max-w-xl leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
